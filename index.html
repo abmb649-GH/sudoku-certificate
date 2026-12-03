@@ -35,11 +35,22 @@
   canvas { display:none; }
   .saveimg { margin:12px 0 0; color:var(--muted); font-size:18px; }
   .saveimg img { display:none; }
+  .free { margin-top:40px; background:#fffdf8; border:1px solid var(--line); border-radius:14px; padding:28px 24px; }
+  .free h2 { font-family:"Playfair Display", Georgia, serif; font-size:32px; margin:0 0 8px; color:#3b2f17; }
+  .free p { margin:0 0 14px; }
+  .covers { display:flex; gap:18px; flex-wrap:wrap; margin:18px 0 8px; }
+  .covers figure { flex:1 1 150px; margin:0; text-align:center; }
+  .covers img { width:100%; max-width:180px; height:auto; border:1px solid var(--line); border-radius:4px; display:block; margin:0 auto 8px; }
+  .covers figcaption { font-size:19px; line-height:1.3; }
+  .covers b { display:block; }
+  .free .go { display:block; text-align:center; text-decoration:none; max-width:420px; margin:18px auto 0; }
+  .free .go.alt { background:#fff; color:#7E5E1C; border:2px solid #7E5E1C; margin-top:12px; }
+  .free .small { text-align:center; color:var(--muted); font-size:18px; margin-top:10px; }
   footer { margin-top:34px; color:var(--muted); font-size:17px; text-align:center; }
   @media print {
     @page { margin: 0; }
     body { background:#fff; }
-    main > h1, .lead, .panel, .saveimg, footer { display:none !important; }
+    main > h1, .lead, .panel, .saveimg, .free, footer { display:none !important; }
     main { padding:0; max-width:none; }
     .wrap { display:block; }
     .preview { border:0; padding:0; }
@@ -89,6 +100,18 @@
       <p class="saveimg" id="saveimg">Tip: open the saved file and choose Print. On a phone or tablet you can also press and hold the picture above to save it.</p>
     </div>
   </div>
+  <section class="free" aria-labelledby="freeh">
+    <h2 id="freeh">9 free puzzles to print</h2>
+    <p>Try the series before you buy, or keep going after you finish. Here are nine extra puzzles that are not in the books: three Easy, three Medium and three Hard. Each one comes with a working page, a hint and the solution, just like in the books.</p>
+    <div class="covers">
+      <figure><img src="img/vol1.jpg" alt="Cover of Large Print Sudoku Volume 1" width="180" height="233"><figcaption><b style="color:#1B3252">3 Easy puzzles</b>as in Volume 1</figcaption></figure>
+      <figure><img src="img/vol2.jpg" alt="Cover of Large Print Sudoku Volume 2" width="180" height="233"><figcaption><b style="color:#004225">3 Medium puzzles</b>as in Volume 2</figcaption></figure>
+      <figure><img src="img/vol3.jpg" alt="Cover of Large Print Sudoku Volume 3" width="180" height="233"><figcaption><b style="color:#6E1423">3 Hard puzzles</b>as in Volume 3</figcaption></figure>
+    </div>
+    <a class="go" href="free-sudoku-puzzles.pdf" download>Download the 9 free puzzles (PDF)</a>
+    <a class="go alt" href="https://www.amazon.com/s?k=Large+Print+Sudoku+Markus+Burger" target="_blank" rel="noopener">See the books on Amazon</a>
+    <p class="small">25 pages, US Letter size. On A4 paper, choose "Fit to page" when you print.</p>
+  </section>
   <footer>Large Print Sudoku</footer>
 </main>
 

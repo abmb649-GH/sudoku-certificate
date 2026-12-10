@@ -47,11 +47,29 @@
   .free .go { display:block; text-align:center; text-decoration:none; max-width:420px; margin:18px auto 0; }
   .free .go.alt { background:#fff; color:#7E5E1C; border:2px solid #7E5E1C; margin-top:12px; }
   .free .small { text-align:center; color:var(--muted); font-size:18px; margin-top:10px; }
+  .shop { margin-top:40px; background:#fffdf8; border:1px solid var(--line); border-radius:14px; padding:28px 24px; }
+  .shop h2 { font-family:"Playfair Display", Georgia, serif; font-size:32px; margin:0 0 8px; color:#3b2f17; }
+  .shop > p { margin:0 0 14px; }
+  .cards { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px; margin-top:20px; }
+  @media (max-width:760px) { .cards { grid-template-columns:minmax(0,1fr); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:18px 16px; background:#fff; display:flex; flex-direction:column; text-align:center; }
+  .card img { width:100%; max-width:190px; height:auto; margin:0 auto 12px; border:1px solid var(--line); border-radius:4px; display:block; }
+  .card.bundle { grid-column:1 / -1; border:2px solid var(--gold); background:#fbf6e8; }
+  .card.bundle img { max-width:420px; border:0; }
+  .card h3 { font-family:"Playfair Display", Georgia, serif; font-size:24px; margin:0 0 4px; }
+  .card .lvl { color:var(--muted); font-size:19px; margin:0 0 12px; }
+  .card .buy { display:block; text-decoration:none; font-weight:600; font-size:20px; padding:13px 10px; border-radius:10px; margin-top:auto; background:#7E5E1C; color:#fff; }
+  .card .buy + .buy { margin-top:10px; background:#fff; color:#7E5E1C; border:2px solid #7E5E1C; }
+  .card .buy:hover { filter:brightness(0.93); }
+  .card .buy:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  .card .buy span { display:block; font-weight:400; font-size:17px; }
+  .shop .small { text-align:center; color:var(--muted); font-size:18px; margin-top:18px; }
+  .toplink { display:inline-block; margin:0 0 22px; font-weight:600; color:#7E5E1C; }
   footer { margin-top:34px; color:var(--muted); font-size:17px; text-align:center; }
   @media print {
     @page { margin: 0; }
     body { background:#fff; }
-    main > h1, .lead, .panel, .saveimg, .free, footer { display:none !important; }
+    main > h1, .lead, .toplink, .panel, .saveimg, .free, .shop, footer { display:none !important; }
     main { padding:0; max-width:none; }
     .wrap { display:block; }
     .preview { border:0; padding:0; }
@@ -63,6 +81,7 @@
 <main>
   <h1>Your Sudoku certificate</h1>
   <p class="lead">Well done on finishing all 100 puzzles! Fill in your name, and we'll make you a gold certificate to print and keep.</p>
+  <a class="toplink" href="#shop">Looking for more puzzles? See the books and printables &darr;</a>
 
   <div class="wrap">
     <form class="panel" id="form" novalidate>
@@ -113,6 +132,40 @@
     <a class="go alt" href="https://www.amazon.com/s?k=Large+Print+Sudoku+Markus+Burger" target="_blank" rel="noopener">See the books on Amazon</a>
     <a class="go alt" href="https://markusburgerpuzzles.etsy.com" target="_blank" rel="noopener">Printable versions on Etsy</a>
     <p class="small">25 pages, US Letter size. On A4 paper, choose "Fit to page" when you print.</p>
+  </section>
+  <section class="shop" id="shop" aria-labelledby="shoph">
+    <h2 id="shoph">Buy the books</h2>
+    <p>Every puzzle is printed big and clear, with a working page for your notes and a hint after each one, and full solutions at the back. Choose a paperback from Amazon, or a printable PDF from Etsy that you can print as many times as you like.</p>
+    <div class="cards">
+      <div class="card bundle">
+        <img src="img/bundle.jpg" alt="Covers of all three Large Print Sudoku volumes" width="420" height="298" loading="lazy">
+        <h3>All 3 volumes, printable bundle</h3>
+        <p class="lvl">Easy to Genius &middot; 300 puzzles &middot; best value</p>
+        <a class="buy" href="https://www.etsy.com/listing/4631639349" target="_blank" rel="noopener" style="max-width:420px;margin-left:auto;margin-right:auto;width:100%">Printable bundle on Etsy<span>$9.99 for all three volumes</span></a>
+      </div>
+      <div class="card">
+        <img src="img/vol1.jpg" alt="Cover of Large Print Sudoku Volume 1" width="190" height="246" loading="lazy">
+        <h3 style="color:#1B3252">Volume 1</h3>
+        <p class="lvl">Easy to Medium<br>100 puzzles</p>
+        <a class="buy" href="https://www.amazon.com/s?k=Large+Print+Sudoku+Markus+Burger" target="_blank" rel="noopener">Paperback on Amazon<span>$13.99, posted to you</span></a>
+        <a class="buy" href="https://www.etsy.com/listing/4631421139" target="_blank" rel="noopener">Printable PDF on Etsy<span>$4.99, print at home</span></a>
+      </div>
+      <div class="card">
+        <img src="img/vol2.jpg" alt="Cover of Large Print Sudoku Volume 2" width="190" height="246" loading="lazy">
+        <h3 style="color:#004225">Volume 2</h3>
+        <p class="lvl">Medium to Hard<br>100 puzzles</p>
+        <a class="buy" href="https://www.amazon.com/dp/B0HTF8J5YN" target="_blank" rel="noopener">Paperback on Amazon<span>$13.99, posted to you</span></a>
+        <a class="buy" href="https://www.etsy.com/listing/4631433966" target="_blank" rel="noopener">Printable PDF on Etsy<span>$4.99, print at home</span></a>
+      </div>
+      <div class="card">
+        <img src="img/vol3.jpg" alt="Cover of Large Print Sudoku Volume 3" width="190" height="246" loading="lazy">
+        <h3 style="color:#6E1423">Volume 3</h3>
+        <p class="lvl">Hard to Genius<br>100 puzzles</p>
+        <a class="buy" href="https://www.amazon.com/dp/B0HTFGVQ7T" target="_blank" rel="noopener">Paperback on Amazon<span>$13.99, posted to you</span></a>
+        <a class="buy" href="https://www.etsy.com/listing/4631428651" target="_blank" rel="noopener">Printable PDF on Etsy<span>$4.99, print at home</span></a>
+      </div>
+    </div>
+    <p class="small">Prices in US dollars. Etsy and Amazon handle payment and delivery safely.</p>
   </section>
   <footer>Large Print Sudoku</footer>
 </main>
